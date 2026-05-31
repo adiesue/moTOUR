@@ -1,0 +1,209 @@
+:root {
+  --bg: #060906;
+  --surface: rgba(12, 26, 20, 0.92);
+  --surface-strong: rgba(18, 42, 32, 0.98);
+  --text: #f1f5f9;
+  --muted: #c0c9cf;
+  --accent: #ffb703;
+  --accent-dark: #d18c03;
+  --green: #168039;
+  --shadow: 0 22px 68px rgba(0, 0, 0, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, rgba(21, 66, 40, 0.9), transparent 25%),
+    linear-gradient(180deg, #09130f 0%, #040606 100%);
+}
+
+a { color: inherit; }
+
+img { max-width: 100%; display: block; }
+
+.navbar, .footer, .sidebar { border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+.hero-section {
+  min-height: 88vh;
+  background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  position: relative;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.85));
+}
+.hero-section .container { position: relative; z-index: 1; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+}
+
+.hero-card, .destination-card, .feature-card, .testimonial-card, .reservation-card,
+.card.bg-black.bg-opacity-50, .admin-main .card {
+  background: rgba(12, 26, 20, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: var(--shadow);
+}
+
+.hero-card {
+  border-radius: 24px;
+}
+
+.destination-card, .testimonial-card, .feature-card, .reservation-card {
+  border-radius: 24px;
+}
+
+.destination-icon, .icon-box {
+  width: 55px;
+  height: 55px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: rgba(255, 183, 3, 0.15);
+  color: var(--accent);
+  font-size: 1.3rem;
+}
+
+.feature-box {
+  border-radius: 24px;
+}
+
+.section {
+  padding-top: 5rem;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--accent), #fb8b24);
+  border: none;
+  color: #111;
+}
+
+.btn-outline-warning {
+  border-color: rgba(255, 183, 3, 0.85);
+  color: var(--accent);
+}
+
+.form-control-dark, .form-select-dark {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.24);
+  color: var(--text);
+}
+
+.form-control-dark:focus, .form-select-dark:focus {
+  outline: none;
+  border-color: rgba(255,183,3,0.95);
+  box-shadow: 0 0 0 0.25rem rgba(255,183,3,0.22);
+}
+
+.footer {
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.map-placeholder {
+  min-height: 250px;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.08);
+  border: 1px dashed rgba(255,255,255,0.24);
+  color: #e9ecef;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, rgba(255,183,3,0.8), rgba(255,183,3,0.2));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+  padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 1.5rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255,183,3,0.12);
+}
+
+.timeline-item h5 {
+  margin-bottom: 0.5rem;
+}
+
+.timeline-item span {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+}
+
+.admin-main {
+  background: radial-gradient(circle at top right, rgba(255,183,3,0.08), transparent 18%),
+    linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.35) 100%);
+  min-height: 100vh;
+}
+
+.nav-link.active {
+  color: var(--accent) !important;
+}
+
+.table-dark th, .table-dark td {
+  border-color: rgba(255,255,255,0.08);
+}
+
+.login-card {
+  width: min(520px, calc(100vw - 2rem));
+}
+
+@media (max-width: 992px) {
+  .admin-layout { grid-template-columns: 1fr; }
+  .sidebar { min-height: auto; position: relative; }
+}
+
+@media (max-width: 768px) {
+  .hero-section { min-height: 70vh; }
+  .map-placeholder { min-height: 200px; }
+}
