@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LakbayKain User Dashboard - Manage your tour reservations and explore available packages.">
+  <title>User Dashboard | LakbayKain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/lakbaykain.svg" alt="LakbayKain logo" class="brand-logo" width="42" height="42">
+        <span>LakbayKain</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="user-dashboard.html">Dashboard</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-user-circle me-1"></i><span id="navUserName">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="userMenu">
+              <li><a class="dropdown-item" href="#" onclick="showProfileModal(); return false;"><i class="fa-solid fa-id-card me-2"></i>Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="auth.logout(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-hero-strip">
+      <div class="container text-center reveal">
+        <p class="eyebrow">Tourist Dashboard</p>
+        <h1 class="fw-bold display-6 mb-2">Welcome, <span id="userWelcomeName">Tourist</span></h1>
+        <p class="text-white-75 mb-0 mx-auto" style="max-width: 660px;">Access your tour reservations, browse packages, view itineraries, and manage your bookings.</p>
+      </div>
+    </div>
+
+    <section class="section pt-4 pb-5">
+      <div class="container">
+        <!-- Module Navigation Cards -->
+        <div class="row g-4 mb-5 reveal-stagger">
+          <div class="col-md-6 col-lg-4">
+            <a href="user-reservations.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon text-accent">
+                  <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3 class="h5 mb-2">Reservation Management</h3>
+                <p class="text-white-75 mb-0 small">Browse packages, submit reservations, and view booking status.</p>
+                <div class="module-card-badge">Objective 1</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <a href="user-itineraries.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon text-secondary-accent">
+                  <i class="fa-solid fa-route"></i>
+                </div>
+                <h3 class="h5 mb-2">Itinerary Preview</h3>
+                <p class="text-white-75 mb-0 small">View detailed tour itineraries with stops, routes, and schedules.</p>
+                <div class="module-card-badge">Objective 2</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <a href="user-schedules.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon" style="color: #6a9d49;">
+                  <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h3 class="h5 mb-2">Tour Schedules</h3>
+                <p class="text-white-75 mb-0 small">View available dates, time slots, and capacity for tours.</p>
+                <div class="module-card-badge">Objective 3</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <a href="user-guides.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon" style="color: #e67e22;">
+                  <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <h3 class="h5 mb-2">Tour Guides</h3>
+                <p class="text-white-75 mb-0 small">View assigned riders and guide information for your tours.</p>
+                <div class="module-card-badge">Objective 4</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <a href="user-packages.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon" style="color: #9b59b6;">
+                  <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <h3 class="h5 mb-2">Tour Packages</h3>
+                <p class="text-white-75 mb-0 small">Explore available packages with destinations and pricing.</p>
+                <div class="module-card-badge">Objective 5</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <a href="user-activities.html" class="module-card-link">
+              <div class="module-card h-100">
+                <div class="module-card-icon" style="color: #3498db;">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h3 class="h5 mb-2">Activity History</h3>
+                <p class="text-white-75 mb-0 small">Track your booking activity and reservation changes.</p>
+                <div class="module-card-badge">Objective 6</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-5 reveal">
+          <div class="col-12">
+            <h2 class="h4 fw-bold mb-4"><i class="fa-solid fa-chart-simple me-2 text-accent"></i>Your Summary</h2>
+          </div>
+          <div id="userQuickStats" class="row g-4"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="reveal">
+          <h2 class="h4 fw-bold mb-3"><i class="fa-solid fa-list me-2 text-accent" aria-hidden="true"></i>Your Recent Reservations</h2>
+          <div class="table-wrap table-responsive">
+            <table class="table table-dark table-borderless align-middle text-white-75 mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Ref</th>
+                  <th scope="col">Tour Package</th>
+                  <th scope="col">Schedule</th>
+                  <th scope="col">Participants</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="userRecentReservations"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-black bg-opacity-75 text-white border border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title" id="profileModalLabel"><i class="fa-solid fa-user-circle me-2 text-accent"></i>User Profile</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="profileInfo" class="mb-4"></div>
+          <button class="btn btn-outline-accent btn-sm" onclick="alert('Profile editing feature coming soon!')">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0"><span class="footer-brand">LakbayKain</span> · Tourist Dashboard</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/user-dashboard.js"></script>
+</body>
+</html>

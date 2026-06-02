@@ -3,18 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Schedule Management | MotoTour Admin</title>
+  <title>Schedule Management | LakbayKain Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <div class="admin-layout">
-    <aside class="sidebar bg-black text-white p-4">
+    <aside class="sidebar text-white p-4" aria-label="Admin sidebar">
       <div class="mb-5">
-        <a href="../admin-dashboard.html" class="navbar-brand text-white fw-bold">MotoTour Admin</a>
+        <a href="../admin-dashboard.html" class="admin-brand text-white text-decoration-none">
+          <img src="../images/lakbaykain.png" alt="LakbayKain logo" width="36" height="36">
+          <span class="fw-bold">LakbayKain Admin</span>
+        </a>
       </div>
-      <nav class="nav flex-column gap-2">
+      <nav class="nav flex-column gap-1">
         <a class="nav-link text-white" href="../admin-dashboard.html"><i class="fa-solid fa-gauge-high me-2"></i>Dashboard</a>
         <a class="nav-link text-white" href="reservations.html"><i class="fa-solid fa-table-list me-2"></i>Reservations</a>
         <a class="nav-link text-white" href="itineraries.html"><i class="fa-solid fa-route me-2"></i>Itineraries</a>
@@ -24,24 +30,25 @@
       </nav>
     </aside>
     <main class="admin-main p-4">
-      <div class="d-flex justify-content-between align-items-center mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-          <p class="eyebrow text-warning mb-1">Schedule Management</p>
+          <p class="eyebrow mb-1">Schedule Management</p>
           <h1 class="fw-bold">Manage tour dates</h1>
         </div>
-        <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#scheduleModal"><i class="fa-solid fa-plus me-2"></i>Add Schedule</button>
+        <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#scheduleModal"><i class="fa-solid fa-plus me-2"></i>Add Schedule</button>
       </div>
       <div class="card bg-black bg-opacity-50 border-0 p-4">
         <div class="table-responsive">
           <table class="table table-dark table-borderless align-middle text-white-75">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Tour</th>
-                <th>Slots</th>
-                <th>Capacity</th>
-                <th>Reserved</th>
-                <th>Actions</th>
+                <th scope="col">Date</th>
+                <th scope="col">Tour</th>
+                <th scope="col">Time Slot</th>
+                <th scope="col">Slots Left</th>
+                <th scope="col">Capacity</th>
+                <th scope="col">Reserved</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody id="adminSchedules"></tbody>
@@ -55,24 +62,24 @@
     <div class="modal-dialog modal-lg">
       <div class="modal-content bg-dark text-white border-0">
         <div class="modal-header border-0">
-          <h5 class="modal-title" id="scheduleModalLabel">Add / Edit Schedule</h5>
+          <h2 class="modal-title h5" id="scheduleModalLabel">Add / Edit Schedule</h2>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <form id="scheduleForm">
             <input type="hidden" id="scheduleId">
             <div class="row g-3">
-              <div class="col-md-6"><label class="form-label">Date</label><input id="scheduleDate" type="date" class="form-control form-control-dark" required></div>
-              <div class="col-md-6"><label class="form-label">Tour Package</label><select id="scheduleTour" class="form-select form-select-dark" required></select></div>
-              <div class="col-md-4"><label class="form-label">Slots</label><input id="scheduleSlots" type="number" min="1" class="form-control form-control-dark" required></div>
-              <div class="col-md-4"><label class="form-label">Capacity</label><input id="scheduleCapacity" type="number" min="1" class="form-control form-control-dark" required></div>
-              <div class="col-md-4"><label class="form-label">Reserved</label><input id="scheduleReserved" type="number" min="0" class="form-control form-control-dark" required></div>
+              <div class="col-md-6"><label class="form-label" for="scheduleDate">Date</label><input id="scheduleDate" type="date" class="form-control form-control-dark" required></div>
+              <div class="col-md-6"><label class="form-label" for="scheduleTour">Tour Package</label><select id="scheduleTour" class="form-select form-select-dark" required></select></div>
+              <div class="col-md-6"><label class="form-label" for="scheduleTimeSlot">Time Slot</label><input id="scheduleTimeSlot" class="form-control form-control-dark" placeholder="e.g. 06:00 - 18:00" required></div>
+              <div class="col-md-6"><label class="form-label" for="scheduleCapacity">Participant Capacity</label><input id="scheduleCapacity" type="number" min="1" class="form-control form-control-dark" required></div>
+              <div class="col-12"><p class="text-white-75 small mb-0">Reserved count is calculated automatically from pending and approved bookings.</p></div>
             </div>
           </form>
         </div>
         <div class="modal-footer border-0">
           <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" id="saveScheduleBtn" class="btn btn-warning">Save Schedule</button>
+          <button type="button" id="saveScheduleBtn" class="btn btn-accent">Save Schedule</button>
         </div>
       </div>
     </div>

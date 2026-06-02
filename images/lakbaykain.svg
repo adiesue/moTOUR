@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LakbayKain">
+  <defs>
+    <linearGradient id="lk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#237a93"/>
+      <stop offset="100%" stop-color="#1a5f73"/>
+    </linearGradient>
+    <linearGradient id="lk-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6a9d49"/>
+      <stop offset="100%" stop-color="#7fb85a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#lk-bg)"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+  <path d="M18 38c4-10 10-14 14-14s10 4 14 14" fill="none" stroke="url(#lk-accent)" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="22" cy="40" r="4" fill="#fff" opacity="0.9"/>
+  <circle cx="42" cy="40" r="4" fill="#fff" opacity="0.9"/>
+  <path d="M28 22h8v6h-8z" fill="#fff" opacity="0.85" rx="1"/>
+</svg>

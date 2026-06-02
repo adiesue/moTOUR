@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create your LakbayKain account to start booking motorcycle food and scenic tours.">
+  <title>Register | LakbayKain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/lakbaykain.svg" alt="LakbayKain logo" class="brand-logo" width="42" height="42">
+        <span>LakbayKain</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="tours.html">Packages</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-outline-accent btn-sm ms-lg-2 active" href="register.html">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-hero-strip">
+      <div class="container text-center reveal">
+        <p class="eyebrow">New Account</p>
+        <h1 class="fw-bold display-6 mb-2">Create your account</h1>
+        <p class="text-white-75 mb-0 mx-auto" style="max-width: 560px;">Join LakbayKain to book tours, manage reservations, and explore Occidental Mindoro.</p>
+      </div>
+    </div>
+
+    <section class="section pt-4 pb-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-8">
+            <div class="dashboard-panel reveal">
+              <h2 class="h4 mb-4 text-center"><i class="fa-solid fa-user-plus me-2 text-accent" aria-hidden="true"></i>User Registration</h2>
+              
+              <div id="registerError" class="alert alert-danger" style="display: none;"></div>
+              <div id="registerSuccess" class="alert alert-success" style="display: none;"></div>
+
+              <form id="userRegisterForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="regFirstName" class="form-label text-white-75">First Name</label>
+                    <input type="text" class="form-control form-control-dark" id="regFirstName" placeholder="Juan" required>
+                    <div class="invalid-feedback">First name is required.</div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <label for="regLastName" class="form-label text-white-75">Last Name</label>
+                    <input type="text" class="form-control form-control-dark" id="regLastName" placeholder="Dela Cruz" required>
+                    <div class="invalid-feedback">Last name is required.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="regEmail" class="form-label text-white-75">Email Address</label>
+                    <input type="email" class="form-control form-control-dark" id="regEmail" placeholder="your.email@example.com" required autocomplete="email">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <label for="regContact" class="form-label text-white-75">Contact Number</label>
+                    <input type="tel" class="form-control form-control-dark" id="regContact" placeholder="+63 917 123 4567" required pattern="^\+?[0-9\s\-]{10,}$">
+                    <div class="invalid-feedback">Please enter a valid phone number.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="regPassword" class="form-label text-white-75">Password</label>
+                    <input type="password" class="form-control form-control-dark" id="regPassword" placeholder="Minimum 6 characters" required minlength="6">
+                    <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="regConfirmPassword" class="form-label text-white-75">Confirm Password</label>
+                    <input type="password" class="form-control form-control-dark" id="regConfirmPassword" placeholder="Re-enter password" required>
+                    <div class="invalid-feedback">Passwords must match.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" id="regTerms" required>
+                      <label class="form-check-label text-white-75" for="regTerms">
+                        I agree to the <a href="#" class="text-accent">Terms of Service</a> and <a href="#" class="text-accent">Privacy Policy</a>
+                      </label>
+                      <div class="invalid-feedback">You must agree to the terms.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-accent w-100 mb-3">
+                      <i class="fa-solid fa-user-plus me-2"></i>Create Account
+                    </button>
+                  </div>
+                </div>
+
+                <div class="text-center">
+                  <p class="text-white-75 mb-0">Already have an account? <a href="login.html" class="text-accent">Login here</a></p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0"><span class="footer-brand">LakbayKain</span> · Join the Adventure</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View your booking activity history - Objective 6">
+  <title>Activity History | LakbayKain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/lakbaykain.svg" alt="LakbayKain logo" class="brand-logo" width="42" height="42">
+        <span>LakbayKain</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="user-dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="user-activities.html">Activity</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user-circle me-1"></i><span id="navUserName">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+              <li><a class="dropdown-item" href="user-dashboard.html"><i class="fa-solid fa-house me-2"></i>Dashboard</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="auth.logout(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-hero-strip">
+      <div class="container text-center reveal">
+        <p class="eyebrow">Objective 6 · Activity Monitoring</p>
+        <h1 class="fw-bold display-6 mb-2">Your Activity History</h1>
+        <p class="text-white-75 mb-0 mx-auto" style="max-width: 660px;">Track your booking activity, reservation changes, and tour activity records in one centralized view.</p>
+      </div>
+    </div>
+
+    <section class="section pt-4 pb-5">
+      <div class="container">
+        <!-- Activity Stats -->
+        <div class="row g-4 mb-5 reveal-stagger">
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-chart-line"></i></div>
+                <span class="stat-label">Total Actions</span>
+              </div>
+              <p class="stat-value mb-0" id="statTotal">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-calendar-plus"></i></div>
+                <span class="stat-label">Bookings Made</span>
+              </div>
+              <p class="stat-value mb-0" id="statBookings">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-check-circle"></i></div>
+                <span class="stat-label">Approvals</span>
+              </div>
+              <p class="stat-value mb-0" id="statApprovals">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-clock"></i></div>
+                <span class="stat-label">Last Activity</span>
+              </div>
+              <p class="stat-value mb-0 small" id="statLast">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="row mb-4 reveal">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <select class="form-select form-control-dark form-select-lg" id="activityFilter">
+              <option value="all">All Activities</option>
+              <option value="bookings">Bookings Only</option>
+              <option value="approvals">Approvals Only</option>
+              <option value="assignments">Assignments Only</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <select class="form-select form-control-dark form-select-lg" id="dateRangeFilter">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="week">Last 7 Days</option>
+              <option value="month">Last 30 Days</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="reveal">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-clock-rotate-left me-2 text-accent"></i>Activity Timeline
+          </h2>
+          
+          <div id="activityTimeline" class="activity-timeline"></div>
+          
+          <div id="noActivity" style="display: none;" class="text-center py-5">
+            <i class="fa-solid fa-inbox fa-3x text-white-75 mb-3"></i>
+            <p class="text-white-75 mb-3">No activity found for selected filters.</p>
+            <a href="user-reservations.html" class="btn btn-accent">Make Your First Booking</a>
+          </div>
+        </div>
+
+        <!-- Reservation Timeline -->
+        <div class="reveal mt-5">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-list-check me-2 text-secondary-accent"></i>Reservation Timeline
+          </h2>
+          
+          <div id="reservationTimeline" class="row g-4"></div>
+          
+          <div id="noReservations" style="display: none;" class="text-center py-5">
+            <i class="fa-solid fa-calendar-xmark fa-3x text-white-75 mb-3"></i>
+            <p class="text-white-75">You haven't made any reservations yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0"><span class="footer-brand">LakbayKain</span> · Activity Monitoring</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/user-activities.js"></script>
+</body>
+</html>

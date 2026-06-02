@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View available tour dates, time slots, and capacity - Objective 3">
+  <title>Tour Schedules | LakbayKain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/lakbaykain.svg" alt="LakbayKain logo" class="brand-logo" width="42" height="42">
+        <span>LakbayKain</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="user-dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="user-schedules.html">Schedules</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user-circle me-1"></i><span id="navUserName">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+              <li><a class="dropdown-item" href="user-dashboard.html"><i class="fa-solid fa-house me-2"></i>Dashboard</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="auth.logout(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-hero-strip">
+      <div class="container text-center reveal">
+        <p class="eyebrow">Objective 3 · Tour Schedule Management</p>
+        <h1 class="fw-bold display-6 mb-2">Tour Schedules</h1>
+        <p class="text-white-75 mb-0 mx-auto" style="max-width: 660px;">View available tour dates, time slots, participant capacity, and approved reservations for all packages.</p>
+      </div>
+    </div>
+
+    <section class="section pt-4 pb-5">
+      <div class="container">
+        <!-- Filter & Search -->
+        <div class="row mb-4 reveal">
+          <div class="col-lg-6 mb-3 mb-lg-0">
+            <label class="form-label text-white-75 fw-semibold mb-2">
+              <i class="fa-solid fa-filter me-2 text-accent"></i>Filter by Tour Package
+            </label>
+            <select class="form-select form-control-dark form-select-lg" id="packageFilter">
+              <option value="">All Packages</option>
+            </select>
+          </div>
+          <div class="col-lg-6">
+            <label class="form-label text-white-75 fw-semibold mb-2">
+              <i class="fa-solid fa-calendar me-2 text-secondary-accent"></i>Date Range
+            </label>
+            <select class="form-select form-control-dark form-select-lg" id="dateFilter">
+              <option value="upcoming">Upcoming Schedules</option>
+              <option value="week">Next 7 Days</option>
+              <option value="month">Next 30 Days</option>
+              <option value="all">All Dates</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="row g-4 mb-5 reveal-stagger">
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-calendar-days"></i></div>
+                <span class="stat-label">Total Schedules</span>
+              </div>
+              <p class="stat-value mb-0" id="statTotal">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-check-circle"></i></div>
+                <span class="stat-label">Available</span>
+              </div>
+              <p class="stat-value mb-0" id="statAvailable">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-users"></i></div>
+                <span class="stat-label">Total Capacity</span>
+              </div>
+              <p class="stat-value mb-0" id="statCapacity">0</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-card h-100">
+              <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+                <span class="stat-label">Reserved</span>
+              </div>
+              <p class="stat-value mb-0" id="statReserved">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schedule Cards -->
+        <div class="reveal">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-calendar-days me-2 text-accent"></i>Available Schedules
+          </h2>
+          <div id="scheduleCards" class="row g-4"></div>
+          
+          <div id="noSchedules" style="display: none;" class="text-center py-5">
+            <i class="fa-solid fa-calendar-xmark fa-3x text-white-75 mb-3"></i>
+            <p class="text-white-75">No schedules match your filters.</p>
+          </div>
+        </div>
+
+        <!-- Calendar View -->
+        <div class="reveal mt-5">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-calendar me-2 text-secondary-accent"></i>Calendar View
+          </h2>
+          <div class="dashboard-panel">
+            <div id="calendarView" class="calendar-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Schedule Details Modal -->
+  <div class="modal fade" id="scheduleModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-black bg-opacity-75 text-white border border-secondary">
+        <div class="modal-header border-secondary">
+          <h5 class="modal-title">
+            <i class="fa-solid fa-calendar-days me-2 text-accent"></i>Schedule Details
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="scheduleDetails"></div>
+        <div class="modal-footer border-secondary">
+          <button type="button" class="btn btn-outline-accent" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-accent" id="bookFromSchedule">Book This Tour</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0"><span class="footer-brand">LakbayKain</span> · Tour Schedule Management</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/user-schedules.js"></script>
+</body>
+</html>

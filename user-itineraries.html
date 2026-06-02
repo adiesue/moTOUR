@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View detailed tour itineraries with stops, routes, and schedules - Objective 2">
+  <title>Tour Itineraries | LakbayKain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="images/lakbaykain.svg" alt="LakbayKain logo" class="brand-logo" width="42" height="42">
+        <span>LakbayKain</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="user-dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="user-itineraries.html">Itineraries</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+              <i class="fa-solid fa-user-circle me-1"></i><span id="navUserName">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+              <li><a class="dropdown-item" href="user-dashboard.html"><i class="fa-solid fa-house me-2"></i>Dashboard</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="auth.logout(); return false;"><i class="fa-solid fa-right-from-bracket me-2"></i>Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="page-hero-strip">
+      <div class="container text-center reveal">
+        <p class="eyebrow">Objective 2 · Itinerary Management</p>
+        <h1 class="fw-bold display-6 mb-2">Tour Itineraries</h1>
+        <p class="text-white-75 mb-0 mx-auto" style="max-width: 660px;">View detailed tour itineraries with food stops, scenic destinations, schedules, and route details.</p>
+      </div>
+    </div>
+
+    <section class="section pt-4 pb-5">
+      <div class="container">
+        <!-- Package Selector -->
+        <div class="row mb-5 reveal">
+          <div class="col-lg-8 mx-auto">
+            <div class="dashboard-panel">
+              <label for="itineraryPackage" class="form-label text-white-75 fw-semibold mb-3">
+                <i class="fa-solid fa-map-location-dot me-2 text-accent"></i>Select Tour Package
+              </label>
+              <select class="form-select form-control-dark form-select-lg" id="itineraryPackage"></select>
+              
+              <div id="itineraryOverview" class="mt-4 p-3" style="background: rgba(35, 122, 147, 0.1); border-radius: 12px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Itinerary Timeline -->
+        <div class="reveal">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-route me-2 text-secondary-accent"></i>Detailed Itinerary
+          </h2>
+          
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div id="itineraryTimeline" class="timeline-container"></div>
+              
+              <div id="noItinerary" style="display: none;" class="text-center py-5">
+                <i class="fa-solid fa-map fa-3x text-white-75 mb-3"></i>
+                <p class="text-white-75">No itinerary available for this package.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User's Booked Itineraries -->
+        <div class="reveal mt-5">
+          <h2 class="h4 fw-bold mb-4">
+            <i class="fa-solid fa-bookmark me-2 text-accent"></i>Your Booked Tour Itineraries
+          </h2>
+          
+          <div id="myItineraries" class="row g-4"></div>
+          
+          <div id="noBookedItineraries" style="display: none;" class="text-center py-5">
+            <i class="fa-solid fa-inbox fa-3x text-white-75 mb-3"></i>
+            <p class="text-white-75 mb-3">You haven't booked any tours yet.</p>
+            <a href="user-reservations.html" class="btn btn-accent">Browse & Book Tours</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0"><span class="footer-brand">LakbayKain</span> · Itinerary Management</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/user-itineraries.js"></script>
+</body>
+</html>
